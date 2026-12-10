@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+    stages {
+        stage ("run backend unit tests") {
+            agent {
+                label 'docker unit test'
+                docker {
+                    image 'snakee/golang-junittest:1.21'
+                    reuseNode true
+                }
+            }
+            steps {
+                dir(bugtacker-backend){
+                    echo "Runging backend unit tests"
+                    sh 'go test ./... -v'
+                }
+            }
+        }
+        
+    }
+}
