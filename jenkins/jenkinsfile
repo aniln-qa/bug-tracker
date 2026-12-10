@@ -26,6 +26,7 @@ pipeline {
                 dir('bugtacker-frontend'){
                     echo "Runging front end unit tests"
                     sh '''
+                        npm install
                         npm ci
                         npm test -- --watchAll=false --json --outputFile=report.json
                     '''
