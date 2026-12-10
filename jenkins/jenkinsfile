@@ -31,6 +31,16 @@ pipeline {
                     '''
                 }
             }
+            post {
+                always {
+                    junit 'bugtracker-frontend/junit.xml'
+                }
+            }
+            post {
+                always {
+                    junit 'bugtacker-backend/report.xml'
+                }
+            }
         }
 
 
