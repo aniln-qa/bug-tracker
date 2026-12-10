@@ -14,6 +14,12 @@ pipeline {
                     sh 'go test -v ./... | go-junit-report > report.xml'
                 }
             }
+            
+            post {
+                always {                 
+                    junit 'bugtacker-backend/report.xml'
+                }
+            }
         }
         stage ("run frontend unit tests") {
             agent {
@@ -33,14 +39,10 @@ pipeline {
             }
             post {
                 always {
-                    junit 'bugtracker-frontend/test-results.xml'                    
-                    junit 'bugtacker-backend/report.xml'
+                    junit 'bugtracker-frontend/test-results.xml'
                 }
             }
         }
-
-
-
         
     }
 }
