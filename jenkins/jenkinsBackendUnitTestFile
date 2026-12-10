@@ -10,14 +10,11 @@ pipeline {
             }
             steps {
                 dir('bugtracker-backend'){
-                    echo "Runging backend unit tests"                                        
-                    sh '''
-                        mkdir -p "$WORKSPACE/.cache/go-build"
-                        GOCACHE="$WORKSPACE/.cache/go-build" go test -v ./...
-                        '''
+                    echo "Runging backend unit tests"
+                    sh 'go test -v ./... 2>&1 | go-junit-report > test-results.xml'
                 }
             }
-        }
-        
+
+        }       
     }
 }
