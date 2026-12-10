@@ -9,7 +9,7 @@ pipeline {
                 }
             }
             steps {
-                dir("bugtacker-backend"){
+                dir('bugtacker-backend'){
                     echo "Runging backend unit tests"
                     sh 'go test -v ./...'
                 }
