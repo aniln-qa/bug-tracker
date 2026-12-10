@@ -15,12 +15,7 @@ pipeline {
                 }
             }
             
-            post {
-                always {                 
-                    junit 'bugtacker-backend/report.xml'
-                }
-            }
-        }
+     }
         stage ("run frontend unit tests") {
             agent {
                 docker {
