@@ -1,5 +1,8 @@
 pipeline {
     agent any
+    environment {
+        GOCACHE = "${WORKSPACE}/.cache"
+    }
     stages {
         stage ("run backend unit tests") {
             agent {
