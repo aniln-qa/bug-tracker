@@ -16,7 +16,11 @@ pipeline {
             }
 
         }
-
+        post {
+        always {
+            junit 'bugtracker-backend/test-results.xml'
+        }
+        }
         stage ("run frontend unit tests") {
             agent {
                 docker {
@@ -33,12 +37,12 @@ pipeline {
                     '''
                 }
             }
-            post {
+            
+        }
+        post {
                 always {
                     junit 'bugtracker-frontend/test-results.xml'
                 }
             }
-        }
-        
     }
 }
