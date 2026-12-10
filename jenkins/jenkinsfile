@@ -18,7 +18,7 @@ pipeline {
         stage ("run frontend unit tests") {
             agent {
                 docker {
-                    image 'alpine/node:20.6.1'
+                    image 'node:20-alpine'
                     reuseNode true
                 }
             }
@@ -32,7 +32,7 @@ pipeline {
                 }
             }
         }
-        
+
 
 
         
