@@ -27,13 +27,13 @@ pipeline {
                     echo "Runging front end unit tests"
                     sh '''
                     npm install
-                    npm test -- --watchAll=false --coverage --reporters=default --reporters=jest-junit
+                    npm test
                     '''
                 }
             }
             post {
                 always {
-                    junit 'bugtracker-frontend/junit.xml'                    
+                    junit 'bugtracker-frontend/test-results.xml'                    
                     junit 'bugtacker-backend/report.xml'
                 }
             }
