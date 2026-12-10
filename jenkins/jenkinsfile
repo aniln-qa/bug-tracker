@@ -1,13 +1,40 @@
 pipeline {
     agent any
     stages {
-        stage ("hello") {
+        stage ("run backend unit tests") {
+            agent {
+                docker {
+                    image 'snakee/golang-junit:1.21'
+                    reuseNode true
+                }
+            }
             steps {
-                echo "hello world"
-                sh 'echo "hello jenkins"'
-                sh 'date'
+                dir('bugtacker-backend'){
+                    echo "Runging backend unit tests"
+                    sh 'go test -v ./... | go-junit-report > report.xml'
+                }
             }
         }
+        stage ("run frontend unit tests") {
+            agent {
+                docker {
+                    image 'alpine/node:20.6.1'
+                    reuseNode true
+                }
+            }
+            steps {
+                dir('bugtacker-frontend'){
+                    echo "Runging front end unit tests"
+                    sh '''
+                        npm ci
+                        npm test -- --watchAll=false --json --outputFile=report.json
+                    '''
+                }
+            }
+        }
+        
+
+
         
     }
 }
