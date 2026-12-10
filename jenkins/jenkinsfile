@@ -23,7 +23,7 @@ pipeline {
                 }
             }
             steps {
-                dir('bugtacker-frontend'){
+                dir('bugtracker-frontend'){
                     echo "Runging front end unit tests"
                     sh '''
                     npm install
