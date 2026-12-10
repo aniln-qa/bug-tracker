@@ -33,11 +33,7 @@ pipeline {
             }
             post {
                 always {
-                    junit 'bugtracker-frontend/junit.xml'
-                }
-            }
-            post {
-                always {
+                    junit 'bugtracker-frontend/junit.xml'                    
                     junit 'bugtacker-backend/report.xml'
                 }
             }
