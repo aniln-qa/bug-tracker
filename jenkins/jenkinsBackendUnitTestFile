@@ -10,8 +10,7 @@ pipeline {
             }
             steps {
                 dir('bugtracker-backend'){
-                    echo "Runging backend unit tests"
-                    sh 'go mod init'
+                    echo "Runging backend unit tests"                    
                     sh 'go test -v ./... 2>&1 | go-junit-report > report.xml'
                 }
             }
