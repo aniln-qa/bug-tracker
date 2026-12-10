@@ -11,16 +11,17 @@ pipeline {
             steps {
                 dir('bugtracker-backend'){
                     echo "Runging backend unit tests"
-                    sh 'go test -v ./... 2>&1 | go-junit-report > test-results.xml'
+                    sh '''
+                        mkdir -p "$WORKSPACE/.cache/go-build" "$WORKSPACE/.cache/go-mod"
+                        GOCACHE="$WORKSPACE/.cache/go-build" \
+                        GOMODCACHE="$WORKSPACE/.cache/go-mod" \
+                        go test -v ./... 2>&1 | go-junit-report > backend-test-results.xml
+                        '''
                 }
             }
 
         }
-        post {
-        always {
-            junit 'bugtracker-backend/test-results.xml'
-        }
-        }
+
         stage ("run frontend unit tests") {
             agent {
                 docker {
@@ -39,10 +40,13 @@ pipeline {
             }
             
         }
-        post {
-                always {
-                    junit 'bugtracker-frontend/test-results.xml'
-                }
-            }
+
+    }
+
+    post {
+        always {
+            junit 'bugtracker-backend/backend-test-results.xml'
+            junit 'bugtracker-frontend/test-results.xml'
+        }
     }
 }
