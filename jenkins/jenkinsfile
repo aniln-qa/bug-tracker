@@ -14,6 +14,11 @@ pipeline {
                     sh 'go test -v ./... 2>&1 | go-junit-report > report.xml'
                 }
             }
+            post {
+                always {
+                    junit 'bugtracker-backend/report.xml'
+                }
+            }
         }
 
         stage ("run frontend unit tests") {
