@@ -14,7 +14,12 @@ pipeline {
             steps {
                 dir('bugtracker-backend'){
                     echo "Runging backend unit tests"
-                    sh 'go test -v ./...'
+                    sh '''
+                        mkdir -p "$WORKSPACE/.cache/go-build" "$WORKSPACE/.cache/go-mod"
+                        GOCACHE="$WORKSPACE/.cache/go-build" \
+                        GOMODCACHE="$WORKSPACE/.cache/go-mod" \
+                        o test -v ./...
+                        '''
                 }
             }
 
