@@ -12,7 +12,7 @@ pipeline {
                 dir('bugtracker-backend'){
                     echo "Runging backend unit tests"
                     sh '''
-                        set -euo pipefail
+                        set -eu
 
                         CACHE_ROOT="${WORKSPACE:-$(pwd)}/.cache"
                         mkdir -p "$CACHE_ROOT/go-build" "$CACHE_ROOT/go-mod"
@@ -22,14 +22,11 @@ pipeline {
 
                         echo "GOCACHE=$(go env GOCACHE)"
                         echo "GOMODCACHE=$(go env GOMODCACHE)"
-                        go test -count=1 -v ./... 2>&1 \
+                        mkdir -p reports
+                        go test -count=1 -v -coverprofile=coverage.out -covermode=atomic ./... 2>&1 \
                             | tee /dev/stderr \
                             | go-junit-report -set-exit-code > backend-test-results.xml
-                        go test -coverprofile=coverage.out -covermode=atomic ./...
-                        go tool cover -html=coverage.out -o coverage.html
-
-                        mkdir -p coveragereports
-                        mv coverage.html coveragereports/
+                        go tool cover -html=coverage.out -o reports/coverage.html
                     '''
                 }
             }
