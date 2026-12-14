@@ -23,11 +23,37 @@ pipeline {
                         echo "GOCACHE=$(go env GOCACHE)"
                         echo "GOMODCACHE=$(go env GOMODCACHE)"
                         mkdir -p reports
-                        go test -count=1 -v -coverprofile=coverage.out -covermode=atomic ./... 2>&1 \
-                            | tee /dev/stderr \
-                            | go-junit-report -set-exit-code > backend-test-results.xml
-                        go tool cover -html=coverage.out -o reports/coverage.html
+                        set +e
+                        go test -count=1 -v -coverprofile=coverage.out -covermode=atomic ./... > backend-test-output.txt 2>&1
+                        test_status=$?
+                        set -e
+
+                        cat backend-test-output.txt
+                        go-junit-report < backend-test-output.txt > backend-test-results.xml
+
+                        if [ -f coverage.out ]; then
+                            go tool cover -func=coverage.out | tee reports/coverage-summary.txt
+                            go tool cover -html=coverage.out -o reports/coverage.html
+                        else
+                            echo "Coverage profile was not generated."
+                        fi
+
+                        exit "$test_status"
                     '''
+                }
+            }
+            post {
+                always {
+                    junit testResults: 'bugtracker-backend/backend-test-results.xml', keepLongStdio: true
+                    publishHTML(target: [
+                        allowMissing: true,
+                        alwaysLinkToLastBuild: false,
+                        keepAll: true,
+                        reportDir: 'bugtracker-backend/reports',
+                        reportFiles: 'coverage.html,coverage-summary.txt',
+                        reportName: 'Backend Coverage Report'
+                    ])
+                    archiveArtifacts artifacts: 'bugtracker-backend/coverage.out,bugtracker-backend/reports/**', allowEmptyArchive: true
                 }
             }
 
@@ -56,16 +82,6 @@ pipeline {
 
     post {
         always {
-            junit 'bugtracker-backend/backend-test-results.xml'
-            publishHTML(target: [
-                allowMissing: false,
-                alwaysLinkToLastBuild: false,
-                keepAll: true,
-                reportDir: 'bugtracker-backend/reports',
-                reportFiles: 'coverage.html',
-                reportName: 'Backend Coverage Report'
-            ])
-            
             junit 'bugtracker-frontend/test-results.xml'
         }
     }
