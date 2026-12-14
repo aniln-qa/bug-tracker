@@ -194,8 +194,6 @@ pipeline {
                 dir('tests-perf'){
                     echo 'Running Performance tests'
                     sh '''
-                        npx wait-port http://localhost:8080/api/health --timeout=30000
-
                         k6 run --out json=performance-results.json script.js
                     '''
                 }
