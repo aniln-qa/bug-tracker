@@ -127,8 +127,7 @@ pipeline {
                     echo 'Running API tests'
                     sh '''
                         npm install
-                        npx wait-on-services --timeout 60 --services http://localhost:8080
-                        npx wait-port http://localhost:8080/api/health --timeout 60
+                        npx wait-port http://localhost:8080/api/health --timeout=30000
                         npm ci
                         npx playwright test --reporter=dot,junit --output=api-test-results.xml
                     '''
