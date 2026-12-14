@@ -18,8 +18,8 @@ pipeline {
                         go test -v ./... 2>&1 | go-junit-report > backend-test-results.xml
                         go test -coverprofile=coverage.out -covermode=atomic ./...
                         go tool cover -html=coverage.out -o coverage.html
-                        mkdir -p "$WORKSPACE/coveragereports"
-                        mv coverage.html "$WORKSPACE/coveragereports/"
+                        mkdir -p coveragereports
+                        mv coverage.html coveragereports
                         '''
                 }
             }
