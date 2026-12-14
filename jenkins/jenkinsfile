@@ -18,8 +18,8 @@ pipeline {
                         go test -v ./... 2>&1 | go-junit-report > backend-test-results.xml
                         go test -coverprofile=coverage.out -covermode=atomic ./...
                         go tool cover -html=coverage.out -o coverage.html
-                        mkdir -p "$WORKSPACE/reports"
-                        mv coverage.html "$WORKSPACE/reports/"
+                        mkdir -p "$WORKSPACE/coveragereports"
+                        mv coverage.html "$WORKSPACE/coveragereports/"
                         '''
                 }
             }
@@ -50,7 +50,6 @@ pipeline {
     post {
         always {
             junit 'bugtracker-backend/backend-test-results.xml'
-            junit 'bugtracker-frontend/test-results.xml'
             publishHTML(target: [
                 allowMissing: false,
                 alwaysLinkToLastBuild: false,
@@ -59,6 +58,8 @@ pipeline {
                 reportFiles: 'coverage.html',
                 reportName: 'Backend Coverage Report'
             ])
+            
+            junit 'bugtracker-frontend/test-results.xml'
         }
     }
 }
