@@ -50,6 +50,7 @@ pipeline {
 
                     post {
                         always {
+                            sh 'sed -i \'s/classname="/classname="backend-UnitTests./g\' bugtracker-backend/backend-test-results.xml'
                             junit testResults: 'bugtracker-backend/backend-test-results.xml', keepLongStdio: true
                             publishHTML(target: [
                                 allowMissing: true,
@@ -86,6 +87,7 @@ pipeline {
 
                     post {
                         always {
+                            sh 'sed -i \'s/classname="/classname="frontend-UnitTests./g\' bugtracker-frontend/test-results.xml'
                             junit 'bugtracker-frontend/test-results.xml'
                             publishHTML(target: [
                                 allowMissing: true,
@@ -135,6 +137,7 @@ pipeline {
             }
             post {
                 always {
+                    sh 'sed -i \'s/classname="/classname="apiTests./g\' tests-api/test-results/results.xml'
                     junit 'tests-api/test-results/results.xml'
                 }
             }
