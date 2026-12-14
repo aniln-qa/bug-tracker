@@ -11,7 +11,7 @@ pipeline {
             steps {
                 dir('bugtracker-backend'){
                     echo "Runging backend unit tests"
-                    sh '''#!/usr/bin/env bash
+                    sh '''
                         set -euo pipefail
 
                         CACHE_ROOT="${WORKSPACE:-$(pwd)}/.cache"
