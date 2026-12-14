@@ -129,14 +129,14 @@ pipeline {
                         npm install
                         npx wait-port http://localhost:8080/api/health --timeout=30000
                         npm ci
-                        npx playwright test --reporter=dot,junit --output=api-test-results.xml
+                        npx playwright test
                     '''
                 }
             }
             post {
-                    always {
-                        junit 'tests-api/api-test-results.xml'                        
-                    }
+                always {
+                    junit 'tests-api/test-results/results.xml'
+                }
             }
         }
     }
