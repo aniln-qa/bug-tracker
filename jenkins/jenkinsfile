@@ -138,10 +138,10 @@ pipeline {
                     always {
                         junit 'tests-api/api-test-results.xml'                        
                     }
-                }
             }
         }
     }
+    
 
     post {
         always {
