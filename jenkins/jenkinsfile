@@ -55,7 +55,7 @@ pipeline {
                 allowMissing: false,
                 alwaysLinkToLastBuild: false,
                 keepAll: true,
-                reportDir: 'reports',
+                reportDir: 'bugtracker-backend/reports',
                 reportFiles: 'coverage.html',
                 reportName: 'Backend Coverage Report'
             ])
