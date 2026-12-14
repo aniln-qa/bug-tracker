@@ -161,7 +161,7 @@ pipeline {
                     echo 'Running End-to-End tests'
                     sh '''
                         npm install
-                        npx wait-port http://localhost:8080 --timeout=30000
+                        npx wait-port http://localhost:8080\api\health --timeout=30000
                         npm ci
                         npx playwright test
                     '''
