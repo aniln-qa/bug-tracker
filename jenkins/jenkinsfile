@@ -199,9 +199,7 @@ pipeline {
                 }
             }            
             post {
-                always {
-                    sh 'sed -i \'s/classname="/classname="perfTests./g\' tests-perf/perf-results.json'
-                    junit 'tests-perf/perf-results.json'
+                always {                    
                     publishHTML(target: [
                         allowMissing: true,
                         alwaysLinkToLastBuild: false,
