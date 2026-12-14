@@ -11,16 +11,25 @@ pipeline {
             steps {
                 dir('bugtracker-backend'){
                     echo "Runging backend unit tests"
-                    sh '''
-                        mkdir -p "$WORKSPACE/.cache/go-build" "$WORKSPACE/.cache/go-mod"
-                        GOCACHE="$WORKSPACE/.cache/go-build" \
-                        GOMODCACHE="$WORKSPACE/.cache/go-mod" \
+                    sh '''#!/usr/bin/env bash
+                        set -euo pipefail
+
+                        CACHE_ROOT="${WORKSPACE:-$(pwd)}/.cache"
+                        mkdir -p "$CACHE_ROOT/go-build" "$CACHE_ROOT/go-mod"
+
+                        export GOCACHE="$CACHE_ROOT/go-build"
+                        export GOMODCACHE="$CACHE_ROOT/go-mod"
+
+                        echo "GOCACHE=$(go env GOCACHE)"
+                        echo "GOMODCACHE=$(go env GOMODCACHE)"
+
                         go test -v ./... 2>&1 | go-junit-report > backend-test-results.xml
                         go test -coverprofile=coverage.out -covermode=atomic ./...
                         go tool cover -html=coverage.out -o coverage.html
+
                         mkdir -p coveragereports
-                        mv coverage.html coveragereports
-                        '''
+                        mv coverage.html coveragereports/
+                    '''
                 }
             }
 
