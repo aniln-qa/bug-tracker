@@ -100,7 +100,47 @@ pipeline {
                 }
             }
         }
+
+        state("Launch Application") {
+            agent {
+                docker {
+                    image 'docker:27.5.1'
+                    reuseNode true
+                    arguments '-v /var/run/docker.sock:/var/run/docker.sock'
+                }
+            }
+            sh '''
+                docker compose up -d
+            '''
+        }
+
+        state("Api Tests") {
+            agent {
+                docker {
+                    image 'mcr.microsoft.com/playwright:v1.44.0-focal'
+                    reuseNode true
+                    args '-u 0 -network host'
+                }
+            steps {
+                dir('tests-api') {
+                    echo 'Running API tests'
+                    sh '''
+                        npm install
+                        npx wait-on-services --timeout 60 --services http://localhost:8080
+                        npx wait-port http://localhost:8080/api/health --timeout 60
+                        npm ci
+                        npx playwright test --reporter=dot,junit --output=api-test-results.xml
+                    '''
+                }
+            post {
+                    always {
+                        junit 'tests-api/api-test-results.xml'
+                        
+                    }
+                }
     }
+
+    
     post {
         always {
             cleanWs()
