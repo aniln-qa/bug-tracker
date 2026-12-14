@@ -194,8 +194,7 @@ pipeline {
                 dir('tests-perf'){
                     echo 'Running Performance tests'
                     sh '''
-                        k6 run scripts.json --out json=perf-results.json
-                        k6 report perf-results.json --reporter html > perf-results.html
+                        k6 run script.js
                     '''
                 }
             }            
@@ -211,6 +210,10 @@ pipeline {
                         reportFiles: 'perf-results.html',
                         reportName: 'Performance Test Report'
                     ])
+                    archiveArtifacts(
+                    artifacts: 'tests-perf/perf-results.html',
+                    allowEmptyArchive: true
+                    )
                 }
             }
         }
