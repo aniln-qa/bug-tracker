@@ -132,15 +132,16 @@ pipeline {
                         npx playwright test --reporter=dot,junit --output=api-test-results.xml
                     '''
                 }
+            }
             post {
                     always {
-                        junit 'tests-api/api-test-results.xml'
-                        
+                        junit 'tests-api/api-test-results.xml'                        
                     }
                 }
+            }
+        }
     }
 
-    
     post {
         always {
             cleanWs()
