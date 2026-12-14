@@ -102,7 +102,6 @@ pipeline {
                 }
             }
         }
-
         stage("Launch Application") {
             agent {
                 docker {
@@ -115,7 +114,6 @@ pipeline {
             sh 'docker compose up -d'
             }
         }
-
         stage("Api Tests") {
             agent {
                 docker {
@@ -150,7 +148,6 @@ pipeline {
                 }
             }
         }
-
         stage("End-to-End Tests") {
             agent {
                 docker {
@@ -184,12 +181,11 @@ pipeline {
                     ])
                 }
             }
-    }
-    
-
+        }   
     post {
         always {
             cleanWs()
+        }
         }
     }
 }
