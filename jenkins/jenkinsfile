@@ -101,7 +101,7 @@ pipeline {
             }
         }
 
-        state("Launch Application") {
+        stage("Launch Application") {
             agent {
                 docker {
                     image 'docker:27.5.1'
@@ -114,7 +114,7 @@ pipeline {
             '''
         }
 
-        state("Api Tests") {
+        stage("Api Tests") {
             agent {
                 docker {
                     image 'mcr.microsoft.com/playwright:v1.44.0-focal'
