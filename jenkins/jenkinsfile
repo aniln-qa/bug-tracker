@@ -185,7 +185,7 @@ pipeline {
         stage("Performance Tests") {
             agent {
                 docker {
-                    image 'loadimpact/k6:0.43.1'
+                    image 'grafana/k6:latest'
                     reuseNode true
                     args '-u 0 --network host --entrypoint="" '
                 }
