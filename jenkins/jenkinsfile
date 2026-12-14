@@ -139,6 +139,14 @@ pipeline {
                 always {
                     sh 'sed -i \'s/classname="/classname="apiTests./g\' tests-api/test-results/results.xml'
                     junit 'tests-api/test-results/results.xml'
+                    publishHTML(target: [
+                        allowMissing: true,
+                        alwaysLinkToLastBuild: false,
+                        keepAll: true,
+                        reportDir: 'tests-api/test-results/html-report',
+                        reportFiles: 'index.html',
+                        reportName: 'API Test Report'
+                    ])
                 }
             }
         }
