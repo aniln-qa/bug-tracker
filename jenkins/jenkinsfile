@@ -182,6 +182,37 @@ pipeline {
                 }
             }
         }   
+        stage("Performance Tests") {
+            agent {
+                docker {
+                    image 'loadimpact/k6:0.43.1'
+                    reuseNode true
+                    args '-u 0 --network host --entrypoint="" '
+                }
+            }
+            steps {
+                dir('tests-perf'){
+                    echo 'Running Performance tests'
+                    sh '''
+                        npx wait-port http://localhost:8080/api/health --timeout=30000
+
+                        k6 run --out json=performance-results.json script.js
+                    '''
+                }
+            }            
+            post {
+                always {
+                    publishHTML(target: [
+                        allowMissing: true,
+                        alwaysLinkToLastBuild: false,
+                        keepAll: true,
+                        reportDir: 'tests-perf',
+                        reportFiles: 'performance-results.json',
+                        reportName: 'Performance Test Report'
+                    ])
+                }
+            }
+        }
     }
     post {
         always {
