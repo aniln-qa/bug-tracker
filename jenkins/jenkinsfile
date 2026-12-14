@@ -71,13 +71,23 @@ pipeline {
                     echo "Runging front end unit tests"
                     sh '''
                     npm install
-                    npm test
+                    mkdir -p reports
+                    npm test -- --reporters=default --reporters=jest-junit --outputFile=test-results.xml
+                    mv coverage reports/
                     '''
                 }
             }
             post {
                 always {
                     junit 'bugtracker-frontend/test-results.xml'
+                    publishHTML(target: [
+                        allowMissing: true,
+                        alwaysLinkToLastBuild: false,
+                        keepAll: true,
+                        reportDir: 'bugtracker-frontend/reports/coverage',
+                        reportFiles: 'index.html',
+                        reportName: 'Frontend Coverage Report'
+                    ])
                 }
             }
 
