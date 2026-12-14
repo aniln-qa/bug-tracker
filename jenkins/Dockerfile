@@ -14,4 +14,6 @@ RUN echo "deb [arch=$(dpkg --print-architecture) \
 
 RUN apt-get update && apt-get install -y docker-ce-cli
 
+RUN jenkins-plugin-cli --plugins htmlpublisher
+
 USER jenkins

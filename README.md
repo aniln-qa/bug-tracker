@@ -137,10 +137,16 @@ To start Jenkins locally using Docker Compose:
 
 ```bash
 cd jenkins
-docker-compose up --build
+docker compose up --build -d
 ```
 
-Jenkins will then be available at [http://localhost:9000](http://localhost:9000).
+The Jenkins image includes the HTML Publisher plugin required for the backend coverage report. Rebuild and recreate the Jenkins container after changing the image:
+
+```bash
+docker compose up --build -d my-jenkins
+```
+
+Jenkins will then be available at [http://localhost:9070](http://localhost:9070).
 
 ## Contributing
 
