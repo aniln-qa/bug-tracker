@@ -16,6 +16,10 @@ pipeline {
                         GOCACHE="$WORKSPACE/.cache/go-build" \
                         GOMODCACHE="$WORKSPACE/.cache/go-mod" \
                         go test -v ./... 2>&1 | go-junit-report > backend-test-results.xml
+                        go test -coverprofile=coverage.out -covermode=atomic ./...
+                        go tool cover -html=coverage.out -o coverage.html
+                        mkdir -p "$WORKSPACE/reports"
+                        mv coverage.html "$WORKSPACE/reports/"
                         '''
                 }
             }
@@ -47,6 +51,14 @@ pipeline {
         always {
             junit 'bugtracker-backend/backend-test-results.xml'
             junit 'bugtracker-frontend/test-results.xml'
+            publishHTML(target: [
+                allowMissing: false,
+                alwaysLinkToLastBuild: false,
+                keepAll: true,
+                reportDir: 'reports',
+                reportFiles: 'coverage.html',
+                reportName: 'Backend Coverage Report'
+            ])
         }
     }
 }
