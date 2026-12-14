@@ -150,6 +150,40 @@ pipeline {
                 }
             }
         }
+
+        stage("End-to-End Tests") {
+            agent {
+                docker {
+                    image 'mcr.microsoft.com/playwright:v1.44.0-focal'
+                    reuseNode true
+                    args '-u 0 --network host'
+                }
+            }
+            steps {
+                dir('tests-e2e') {
+                    echo 'Running End-to-End tests'
+                    sh '''
+                        npm install
+                        npx wait-port http://localhost:8080 --timeout=30000
+                        npm ci
+                        npx playwright test
+                    '''
+                }
+            }
+            post {
+                always {
+                    sh 'sed -i \'s/classname="/classname="e2eTests./g\' tests-e2e/test-results/results.xml'
+                    junit 'tests-e2e/test-results/results.xml'
+                    publishHTML(target: [
+                        allowMissing: true,
+                        alwaysLinkToLastBuild: false,
+                        keepAll: true,
+                        reportDir: 'tests-e2e/playwright-report',
+                        reportFiles: 'index.html',
+                        reportName: 'End-to-End Test Report'
+                    ])
+                }
+            }
     }
     
 
